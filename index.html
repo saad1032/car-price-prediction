@@ -499,8 +499,36 @@
       "Suzuki": 14000
     };
 
+    const makeModels = {
+      "Toyota": ["Camry", "RAV4", "Yaris"],
+      "Honda": ["Odyssey", "Civic", "Accord"],
+      "Ford": ["Flex", "Escape", "Focus", "F-150"],
+      "Chevrolet": ["Cruze", "Aveo", "Impala", "Silverado"],
+      "Lexus": ["RC 350", "ES 250"],
+      "Audi": ["A7", "Q5", "100"],
+      "BMW": ["4 Series"],
+      "Porsche": ["Boxster"],
+      "GMC": ["Envoy XL", "Yukon", "Sierra"],
+      "Suzuki": ["Equator", "Esteem"]
+    };
+
     function updateHPSlider(val) {
       document.getElementById('hpValBadge').innerText = val + " HP";
+    }
+
+    function updateModels() {
+      const make = document.getElementById('carMake').value;
+      const modelSelect = document.getElementById('carModel');
+      modelSelect.innerHTML = '';
+      
+      const models = makeModels[make] || ["Sedan", "SUV", "Coupe"];
+      models.forEach(model => {
+        const opt = document.createElement('option');
+        opt.value = model;
+        opt.innerText = model;
+        modelSelect.appendChild(opt);
+      });
+      calculatePrice();
     }
 
     function calculatePrice() {
@@ -564,8 +592,8 @@
       }, 15);
     }
 
-    // Trigger initial calculation
-    calculatePrice();
+    // Trigger initial load
+    updateModels();
   </script>
 </body>
 </html>
